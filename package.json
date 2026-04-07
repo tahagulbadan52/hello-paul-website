@@ -1,0 +1,9 @@
+{
+  "name": "hello-paul",
+  "version": "1.0.0",
+  "description": "Hello Paul website",
+  "scripts": {
+    "dev": "npx serve public",
+    "build": "echo 'Static site — no build needed'"
+  }
+}
