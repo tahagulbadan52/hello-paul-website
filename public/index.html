@@ -3,38 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Paul</title>
+    <title>DJ Paul</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background: #0a0a0a;
             font-family: 'Segoe UI', system-ui, sans-serif;
             overflow: hidden;
         }
+
+        /* Fluid animated gradient background */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(120, 0, 255, 0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255, 0, 100, 0.35) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(0, 200, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 30%, rgba(255, 140, 0, 0.2) 0%, transparent 50%);
+            background-color: #0a0a0a;
+            animation: bgShift 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0%   { filter: hue-rotate(0deg) brightness(1); }
+            50%  { filter: hue-rotate(30deg) brightness(1.2); }
+            100% { filter: hue-rotate(-20deg) brightness(0.9); }
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: 0;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+        .orb:nth-child(1) {
+            width: 500px; height: 500px;
+            background: rgba(157, 0, 255, 0.5);
+            top: -10%; left: -5%;
+            animation-duration: 12s;
+        }
+        .orb:nth-child(2) {
+            width: 400px; height: 400px;
+            background: rgba(255, 0, 120, 0.4);
+            top: 50%; right: -10%;
+            animation-duration: 9s;
+            animation-delay: -3s;
+        }
+        .orb:nth-child(3) {
+            width: 350px; height: 350px;
+            background: rgba(0, 180, 255, 0.4);
+            bottom: -10%; left: 30%;
+            animation-duration: 11s;
+            animation-delay: -5s;
+        }
+        .orb:nth-child(4) {
+            width: 250px; height: 250px;
+            background: rgba(255, 200, 0, 0.3);
+            top: 20%; left: 60%;
+            animation-duration: 14s;
+            animation-delay: -7s;
+        }
+
+        @keyframes float {
+            0%   { transform: translate(0, 0) scale(1); }
+            33%  { transform: translate(40px, -30px) scale(1.1); }
+            66%  { transform: translate(-20px, 20px) scale(0.95); }
+            100% { transform: translate(30px, -10px) scale(1.05); }
+        }
+
+        /* Equalizer bars */
+        .eq {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 180px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+            z-index: 1;
+            opacity: 0.25;
+        }
+        .eq .bar {
+            width: 6px;
+            border-radius: 3px 3px 0 0;
+            background: linear-gradient(to top, #ff006a, #9d00ff, #00b4ff);
+            animation: eqBounce var(--speed) ease-in-out infinite alternate;
+        }
+
+        @keyframes eqBounce {
+            0%   { height: var(--min-h); }
+            100% { height: var(--max-h); }
+        }
+
+        /* Content */
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
         h1 {
             font-size: clamp(3rem, 10vw, 8rem);
             color: #fff;
-            text-align: center;
+            text-shadow: 0 0 40px rgba(157, 0, 255, 0.5), 0 0 80px rgba(255, 0, 100, 0.3);
             animation: fadeUp 1s ease-out;
         }
+
         h1 span {
-            background: linear-gradient(90deg, #f7971e, #ffd200);
+            background: linear-gradient(90deg, #ff006a, #ff8c00, #ffd200);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 100, 0, 0.4));
         }
+
         footer {
-            position: absolute;
+            position: fixed;
             bottom: 2rem;
+            z-index: 2;
             color: rgba(255, 255, 255, 0.5);
-            font-size: 0.9rem;
-            letter-spacing: 0.15em;
+            font-size: 1rem;
+            letter-spacing: 0.3em;
             text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(157, 0, 255, 0.4);
             animation: fadeUp 1s ease-out 0.3s both;
         }
+        footer::before, footer::after {
+            content: '♪';
+            margin: 0 0.5em;
+            opacity: 0.4;
+        }
+
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(40px); }
             to   { opacity: 1; transform: translateY(0); }
@@ -42,7 +153,34 @@
     </style>
 </head>
 <body>
-    <h1>Hello, <span>Paul</span>!</h1>
+    <div class="bg"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+
+    <div class="eq" id="eq"></div>
+
+    <div class="content">
+        <h1>Hello, <span>Paul</span>!</h1>
+    </div>
+
     <footer>DJ Paul</footer>
+
+    <script>
+        // Generate equalizer bars
+        const eq = document.getElementById('eq');
+        const barCount = 60;
+        for (let i = 0; i < barCount; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            const speed = (0.4 + Math.random() * 0.6).toFixed(2);
+            const minH = (5 + Math.random() * 15).toFixed(0);
+            const maxH = (40 + Math.random() * 140).toFixed(0);
+            const delay = (Math.random() * -2).toFixed(2);
+            bar.style.cssText = `--speed:${speed}s;--min-h:${minH}px;--max-h:${maxH}px;animation-delay:${delay}s;`;
+            eq.appendChild(bar);
+        }
+    </script>
 </body>
 </html>
